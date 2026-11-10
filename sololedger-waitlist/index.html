@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The local desktop invoicing app just died — what are you switching to?</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1c2333; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  p, li { font-size: 16px; line-height: 1.55; }
+  .card { background: #fff; border: 1px solid #dde1e8; border-radius: 10px; padding: 24px; margin-top: 28px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 15px; }
+  label:first-of-type { margin-top: 0; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 16px; border: 1px solid #b9c0cd; border-radius: 6px; }
+  button { margin-top: 20px; width: 100%; padding: 13px; font-size: 17px; font-weight: 700; color: #fff; background: #2050c8; border: 0; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #1a43a8; }
+  .small { font-size: 13px; color: #5a6376; }
+  .note { background: #eef3ff; border-left: 4px solid #2050c8; padding: 12px 16px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The local desktop invoicing app just died. What are you switching to?</h1>
+  <p>In October 2026, Frappe Books — the free, offline desktop invoicing and bookkeeping app
+  many freelancers and small businesses relied on — was archived and declared end of life.
+  Its successor is a server install: no longer a double-click desktop app, no longer a single
+  file on your own disk that works fully offline.</p>
+  <p>What is left, as far as we can tell, is a choice between:</p>
+  <ul>
+    <li>a subscription invoicing app (roughly $23&ndash;$70 a month, with client caps on the cheaper tiers),</li>
+    <li>running your own server stack (Docker / PHP / a database server) just to send invoices, or</li>
+    <li>spreadsheets.</li>
+  </ul>
+  <p>We are a small independent team gauging whether there is real demand for a free,
+  local-first replacement: a desktop app where invoices, expenses and receipts live in one
+  file on your own machine, work fully offline, and are never metered. Nothing is for sale.
+  This page exists only to measure interest before anything is built.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Join the waitlist</h2>
+    <p>Tell us who you are and the <strong>one feature you would need</strong> before you would
+    switch. That answer matters more than the signup count — it decides what a first version
+    must do.</p>
+    <form id="waitlist" onsubmit="return sendSignup(event)">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" required autocomplete="name">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="feature">The one feature you would need</label>
+      <textarea id="feature" name="feature" rows="3" required
+        placeholder="e.g. Invoices in my currency that keep working with no internet"></textarea>
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <p class="small">Submitting opens your email app with a pre-filled message to
+    ranadhir.ghosh@gmail.com — press send there and you are on the list. Your details go
+    only to that inbox, are used only to report back on this waitlist, and are never sold
+    or shared. No account, no tracking, no newsletter unless you ask for one.</p>
+  </div>
+
+  <div class="note">
+    <p style="margin:0"><strong>Prefer not to use the form?</strong> Email
+    ranadhir.ghosh@gmail.com with the subject &ldquo;Local invoicing waitlist&rdquo; and
+    the one feature you would need.</p>
+  </div>
+
+  <h2>What happens next</h2>
+  <p>This is a 14-day interest check, running until 23 November 2026. If enough freelancers
+  say local and offline still matters, a first version gets scoped from the must-have
+  features collected here — and everyone on the list hears the result either way.</p>
+</main>
+<script>
+function sendSignup(e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var feature = document.getElementById('feature').value.trim();
+  var subject = encodeURIComponent('Local invoicing waitlist signup');
+  var body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'The one feature I would need: ' + feature + '\n');
+  window.location.href = 'mailto:ranadhir.ghosh@gmail.com?subject=' + subject + '&body=' + body;
+  return false;
+}
+</script>
+</body>
+</html>
