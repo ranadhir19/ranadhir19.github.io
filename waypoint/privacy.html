@@ -11,27 +11,48 @@
 </head>
 <body>
 <h1>Waypoint Privacy Policy</h1>
-<p><em>Effective on publication.</em></p>
+<p><em>Effective December 2, 2026. This version replaces the earlier policy and describes the app and service as they actually work today, including the changes listed under "What changed" at the end.</em></p>
 
-<p>Waypoint is a fuel, food and trip-planning app. This policy describes what the app sends, and what it never does.</p>
+<p>Waypoint is a fuel, grocery and trip-planning app. This policy describes what the app sends to the Waypoint service, what the service stores, who processes it, and how you can have it removed.</p>
 
-<h2>No accounts, no advertising, no data sales</h2>
-<p>Waypoint has no sign-up and no user accounts. It carries no advertising and no third-party trackers, and it does not sell personal information to anyone.</p>
+<h2>No accounts, no passwords, no advertising, no data sales</h2>
+<p>Waypoint has no sign-up, no sign-in and no user accounts, so it holds no passwords and no account credentials. The app carries no advertising, uses no advertising identifier, contains no third-party tracking or analytics software, and does not sell or share personal information to anyone for their marketing. There are no subscriptions and nothing to buy in the app: every feature is free.</p>
+
+<h2>The app identifier</h2>
+<p>Data the service stores for you is kept under an app identifier sent with each request. In the current version that identifier is a demonstration identifier shared by every copy of the app, which means stored activity and wallet items are not separated between devices. The next app update replaces it with a random identifier generated on your device and stored only there; it is not linked to your name, email address, phone number or any device identifier. We recommend not putting anything in the wallet or notes fields that you would not want stored under a shared identifier until that update reaches you.</p>
 
 <h2>Location</h2>
-<p>When you search near you or plan a trip, the app sends your location to the Waypoint service so it can find stations, restaurants and stores around that point. Location is used to answer your request; the app does not build a profile of your movements.</p>
+<p>When you search near you or plan a trip, the app sends the relevant location to the Waypoint service: your search centre for nearby searches, and the start and destination points for route planning. While the app is open it also follows your movement on the device so results can be re-centred as you travel; that movement track stays in the app's memory on your device and is not transmitted or stored — the only positions that leave the device are the query centres described above. If you report a price, the app may send your location with the report so the service can check that the report comes from near the place it describes. The service does not build a profile of your movements.</p>
 
-<h2>Things you send us</h2>
-<p>If you report a price or send feedback, that submission is stored so it can be checked and shown with its source. Trip-planning actions inside the app (for example saving a plan) are recorded under a shared demonstration identity — the same identity every copy of the app uses — not under your name.</p>
+<h2>Searches, lists and trip planning</h2>
+<p>Your search terms, grocery list items, basket contents and trip-planning inputs are sent to the service so it can find and compare prices. Some of these actions are recorded as activity events under the app identifier — for example a basket that was computed or saved, a purchase or fuel stop you confirmed, a receipt you submitted, and a watchlist entry you added — so the app can learn your usual basket, fuel and stores from your own activity. Price data providers the service queries receive the search terms and area needed to answer, never your identity.</p>
+
+<h2>Things you choose to store</h2>
+<p>The coupon wallet lets you store your own loyalty and membership cards (programme name, member number, barcode value, and any nickname, notes or renewal date you add) and coupons you save or add yourself, including their codes. These are stored on the service under the app identifier so the app can show them back to you and work out effective prices. There is deliberately no way to store a payment card in Waypoint. Responses the app receives, including wallet responses, are also cached on your device in the app's local storage so the app can show your last real results when the service is unreachable; that cache is cleared when you delete your stored data from the About screen in the next update, and when you remove the app.</p>
+
+<h2>Reports and receipts you submit</h2>
+<p>If you report a price, a stock or fuel outage, a menu item, or paste a receipt, that submission is stored as evidence about the place it describes, so it can be checked and so prices can be shown with their source. Submissions of this kind are stored as catalogue evidence rather than as a record about you.</p>
+
+<h2>Feedback</h2>
+<p>The contact form sends the category you pick, your message, and — only if you type it in — an email address for a reply. Feedback is stored in the service's feedback inbox; it is not stored under your app identifier. If the app crashes, a crash record (the error name, its reason, and the last startup step reached) may also be sent through the feedback channel on the next launch so the failure can be fixed.</p>
 
 <h2>Voice</h2>
-<p>Voice search is transcribed by your device's speech service. Waypoint receives the text of the query, not recordings.</p>
+<p>Voice search is transcribed by your device's own speech service; Waypoint receives the text of the query, not recordings. If a spoken or typed free-text question cannot be answered by the app's built-in rules, the text of that question may be sent to an artificial-intelligence service provider (Microsoft Azure AI) so an answer can be composed. Do not include personal information in free-text questions.</p>
 
 <h2>Crash and error reports</h2>
-<p>If the app crashes or hits an error, a diagnostic report (the error and its technical stack details) is sent to Sentry, the error-reporting service the app uses. These reports cover errors only — the app attaches no name, email address, account identifier or other personal information to them, and they are never used for tracking or advertising.</p>
+<p>If the app crashes or hits an error, a diagnostic report (the error and its technical stack details) is sent to Sentry, the error-reporting service the app uses. These reports cover errors only: the app is configured to attach no name, email address, account identifier or other personal information to them, and they are never used for tracking or advertising.</p>
 
-<h2>Where data lives</h2>
-<p>Service data is held on the operator's cloud backend (Microsoft Azure, United States). You can ask for your submissions to be removed by writing to the contact below.</p>
+<h2>Who processes data, and where</h2>
+<p>The service runs on Microsoft Azure in the United States, and its database is hosted by Supabase. Database access is restricted: tables are protected with row-level security and are reachable only through the Waypoint backend, never directly from the app. Sentry processes crash reports as described above, and Microsoft Azure AI may process free-text question text as described above. All connections between the app, the service and these providers are encrypted in transit (TLS).</p>
+
+<h2>How long data is kept, and how to have it removed</h2>
+<p>Activity events, wallet cards and saved coupons are kept until they are deleted. Feedback is kept until the matter it raises is dealt with. Price reports and similar submissions are kept as price-history evidence. You can have the data stored under your app identifier, or a feedback message you sent, removed by writing to the contact below and describing what you sent; removal requests are actioned by hand until the next app update, which adds a "Delete my stored data" control on the app's About screen that deletes the activity, wallet and coupon data stored under your device's identifier immediately. Removing the app deletes its on-device cache and settings.</p>
+
+<h2>Your rights</h2>
+<p>Wherever you live, you may ask us what we hold that relates to you, ask for it to be corrected or deleted, and object to or restrict its use; write to the contact below. If you are in California, you additionally have the rights to know, delete and correct under the CCPA/CPRA, and we confirm we do not sell or share personal information. If you are in the European Economic Area or the United Kingdom, you have the corresponding rights under the GDPR/UK GDPR, and our lawful bases are performing the service you asked for (answering your searches and storing what you choose to store) and our legitimate interest in fixing errors and keeping prices accurate. Waypoint is not directed at children under 13.</p>
+
+<h2>What changed in this version</h2>
+<p>This version corrects the earlier policy, which did not describe the wallet's stored loyalty cards and coupon codes, the recorded activity events, the optional feedback email address, the possible processing of free-text questions by an AI provider, or the shared demonstration identifier. No data practice changed with this policy update itself; the per-device identifier and in-app deletion arrive with the next app update.</p>
 
 <h2>Contact</h2>
 <p>Email: <a href="mailto:ranadhir.ghosh@gmail.com">ranadhir.ghosh@gmail.com</a></p>

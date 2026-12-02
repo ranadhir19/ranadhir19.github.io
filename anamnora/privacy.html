@@ -11,7 +11,7 @@
 </head>
 <body>
 <h1>Privacy Policy — Anamnora</h1>
-<p><strong>Effective date: on publication with the app's first public release.</strong></p>
+<p><strong>Effective date: 2 December 2026. Last updated: 2 December 2026.</strong></p>
 
 <h2>Who we are</h2>
 <p>Anamnora is a local-first shared memory for AI agents, published by Ranadhir Ghosh ("we", "us"). It has two parts: <strong>Anamnora Core</strong>, a small server you run on your own computer or home network, which stores your memory; and the <strong>Anamnora app</strong>, a companion client that connects to your Core. This policy explains what information the app handles — and the short version is unusual, so please read it.</p>
@@ -37,13 +37,17 @@
 <p>Because your memory is yours, the controls are built in rather than handled by request:</p>
 <ul>
 <li><strong>Export everything</strong> from the app's Settings at any time, in an open bundle you can re-import into any Core.</li>
-<li><strong>Delete everything</strong> from Settings with one explicit confirmation; the wipe is recorded in the fresh audit log your Core starts afterwards.</li>
+<li><strong>Delete everything</strong> from Settings with one explicit confirmation; the wipe is recorded in the fresh audit log your Core starts afterwards. Deleting on one Core removes that Core's facts, candidates, captures, audit history, vault files and team spaces. It does not delete: copies held by another Core you synced with (delete there as well), backup or export files you saved (delete those files where you stored them), voice-note audio files on your phone, or your agent pairings — revoke pairings separately under Agents, as described next.</li>
 <li><strong>Revoke any agent's access</strong> at any time from the Agents screen; a revoked token stops working immediately.</li>
 <li><strong>Review before remembering:</strong> captured text becomes memory only when you confirm it in the review queue.</li>
 </ul>
 
+<h2>How long information is kept</h2>
+<p>Your memory is kept in your Core until you delete it, using the controls above. We hold no copy, so there is no developer-side retention period and no developer-side copy for us to delete on request. If you contact us about information in your own Core, we can explain the built-in controls but cannot access, export or delete your Core for you.</p>
+
 <h2>Security</h2>
-<p>Core access always requires an authenticated token; unauthenticated requests are refused. We recommend you keep your Core on your own network or an encrypted mesh and never expose it directly to the public internet. No system is perfectly secure, but the design keeps your data on hardware you control, under credentials you issue.</p>
+<p>Access to your memory in Core requires an authenticated token; unauthenticated requests for memory data are refused. (Core also answers a basic health check that reports only that the service is running — it returns no memory data.) Agent tokens are stored in Core only as SHA-256 hashes, and the app stores its token in your device's keychain or keystore. Core backups are encrypted with AES-256-GCM using a key derived from your passphrase.</p>
+<p>By default, Core serves on your own device or local network without transport encryption, unless you turn on Core's optional HTTPS (TLS) setting or reach it through an encrypted mesh. Traffic to a Core address on another machine can be visible on that network if neither is used. We recommend you keep your Core on your own network or an encrypted mesh, use HTTPS or a mesh address beyond a single device, and never expose Core directly to the public internet. No system is perfectly secure, but the design keeps your data on hardware you control, under credentials you issue.</p>
 
 <h2>Changes to this policy</h2>
 <p>If we change this policy in a way that matters, we will update this page and note the new effective date before the change applies.</p>
