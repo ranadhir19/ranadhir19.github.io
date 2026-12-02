@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anamnora — Support</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.6em; } h2 { font-size: 1.15em; margin-top: 1.6em; }
+</style>
+</head>
+<body>
+<h1>Anamnora — Support</h1>
+
+<h2>What Anamnora is</h2>
+<p>Anamnora is a local-first shared memory for AI agents. The app is the companion client for <strong>Anamnora Core</strong>, which runs on your own computer or home network and stores your memory. The app holds no memory of its own — it needs a reachable Core to show your facts, notes and activity.</p>
+
+<h2>Getting started</h2>
+<ol>
+<li>Run Anamnora Core on a computer on your network (it serves on port 8765 by default).</li>
+<li>In the app, open <strong>Settings</strong> and enter your Core's address (for example <em>http://192.168.1.20:8765</em> on a home network, or your mesh address) and the app token your Core issued.</li>
+<li>The app pairs with your Core: Capture, Memory, Vault, Agents and Activity now read from it.</li>
+</ol>
+
+<h2>Common questions</h2>
+<p><strong>The app says my Core is unreachable.</strong> Check that the Core is running, that the address in Settings is correct, and that your phone and the Core machine are on the same network (or the same encrypted mesh). The app shows a plain offline state whenever the Core cannot be reached; your memory is unaffected — it lives in the Core.</p>
+<p><strong>Where is my data stored?</strong> In your Core's data directory on your own machine — a local database plus plain Markdown files. We operate no server and receive none of your data. See the <a href="privacy.html">privacy policy</a>.</p>
+<p><strong>A capture I sent isn't in my memory yet.</strong> Captures go to a review queue first. Open <strong>Memory</strong> and confirm the candidate fact to make it memory, or reject it to discard it. Nothing becomes memory without your confirmation.</p>
+<p><strong>How do I connect an AI agent?</strong> Open <strong>Agents</strong>, mint a token for the agent (read-only or read/write), and use the setup snippet the app shows for Claude Desktop, Claude Code or Cursor. Revoke the token there at any time to cut that agent's access.</p>
+<p><strong>My voice note has no transcript.</strong> Transcription is done by your Core using a local speech runtime installed on the Core machine; without one, voice notes stay as on-device audio queued for your Core. There is no cloud transcription.</p>
+<p><strong>How do I move or delete my memory?</strong> In <strong>Settings</strong>: Export produces a complete bundle you can import into any Core; Delete-everything wipes the memory after an explicit confirmation.</p>
+
+<h2>Contact</h2>
+<p>Email: <a href="mailto:ranadhir.ghosh@gmail.com">ranadhir.ghosh@gmail.com</a></p>
+</body>
+</html>

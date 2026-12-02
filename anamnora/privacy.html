@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anamnora — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.6em; } h2 { font-size: 1.15em; margin-top: 1.6em; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — Anamnora</h1>
+<p><strong>Effective date: on publication with the app's first public release.</strong></p>
+
+<h2>Who we are</h2>
+<p>Anamnora is a local-first shared memory for AI agents, published by Ranadhir Ghosh ("we", "us"). It has two parts: <strong>Anamnora Core</strong>, a small server you run on your own computer or home network, which stores your memory; and the <strong>Anamnora app</strong>, a companion client that connects to your Core. This policy explains what information the app handles — and the short version is unusual, so please read it.</p>
+
+<h2>The short version</h2>
+<p><strong>We operate no server for this product, and we collect no data from the app.</strong> There is no Anamnora cloud. Your facts, notes, captures and activity records are stored by your own Core, on your own hardware, and the app sends them only to your Core. Nothing you put into Anamnora reaches us or any third party.</p>
+
+<h2>What the app does with your information</h2>
+<p><strong>Your memory lives in your Core.</strong> The facts you confirm, the Markdown notes in your vault, the captures waiting in your review queue, and the audit log of agent activity are all stored in your Core's data directory on your own machine (a local database plus plain Markdown files). We have no copy and no access.</p>
+<p><strong>The app talks only to your Core.</strong> The app's only network connection is to the Core address you enter in Settings. It authenticates with an access token your Core issued. That address and token are stored only in your device's keychain/keystore, and are sent only to your Core.</p>
+<p><strong>Voice notes stay on your phone.</strong> If you record a voice note, the audio is stored on your phone as a file queued for your Core. It is not sent to us or to any transcription service — Anamnora has no cloud transcription. (If you install a local speech runtime on your own Core machine, your Core can transcribe locally; that processing happens entirely on your hardware.)</p>
+<p><strong>Your agents, your tokens.</strong> AI agents connect to your Core with individual tokens you create and can revoke at any time. What an agent can read or write is limited by the scope and space memberships you give it. Every agent read and write is recorded in your Core's audit log, which you can inspect in the app.</p>
+<p><strong>No analytics, no advertising, no tracking.</strong> The app contains no analytics, advertising, crash-reporting or tracking software. We do not receive usage data, diagnostics, identifiers or any other information from the app.</p>
+
+<h2>Sharing</h2>
+<ul>
+<li><strong>We do not sell personal information.</strong> We never receive it in the first place.</li>
+<li><strong>No third parties.</strong> The app sends data to exactly one place: your own Core. Sync, if you use it, moves data between your own Cores over your own network or encrypted mesh — never through us.</li>
+<li><strong>Backups and exports are yours.</strong> Core backups are encrypted with a passphrase only you know. Exports are files you create and keep. We cannot read either.</li>
+</ul>
+
+<h2>Your control</h2>
+<p>Because your memory is yours, the controls are built in rather than handled by request:</p>
+<ul>
+<li><strong>Export everything</strong> from the app's Settings at any time, in an open bundle you can re-import into any Core.</li>
+<li><strong>Delete everything</strong> from Settings with one explicit confirmation; the wipe is recorded in the fresh audit log your Core starts afterwards.</li>
+<li><strong>Revoke any agent's access</strong> at any time from the Agents screen; a revoked token stops working immediately.</li>
+<li><strong>Review before remembering:</strong> captured text becomes memory only when you confirm it in the review queue.</li>
+</ul>
+
+<h2>Security</h2>
+<p>Core access always requires an authenticated token; unauthenticated requests are refused. We recommend you keep your Core on your own network or an encrypted mesh and never expose it directly to the public internet. No system is perfectly secure, but the design keeps your data on hardware you control, under credentials you issue.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we change this policy in a way that matters, we will update this page and note the new effective date before the change applies.</p>
+
+<h2>Contact us</h2>
+<p>Ranadhir Ghosh<br>
+Email: <a href="mailto:ranadhir.ghosh@gmail.com">ranadhir.ghosh@gmail.com</a></p>
+</body>
+</html>
