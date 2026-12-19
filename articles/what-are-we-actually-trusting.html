@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What Are We Actually Trusting? — Ranadhir Ghosh</title>
+<style>
+@page { size: A4; margin: 2.2cm 2cm; @bottom-center { content: counter(page); font-size: 9pt; color: #666; } }
+body{font-family:Georgia,'Times New Roman',serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9em;line-height:1.25} h2{font-size:1.35em;margin-top:1.6em} h3{font-size:1.1em}
+blockquote{border-left:3px solid #888;margin:1em 0;padding:0.2em 1em;color:#333;background:#f7f7f5}
+table{border-collapse:collapse;width:100%;margin:1em 0} th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;font-size:0.95em}
+hr{border:none;border-top:1px solid #ddd;margin:2em 0}
+</style></head><body>
+<h1>What Are We Actually Trusting?</h1>
+<h2>Justified trust in intelligent systems whose understanding is not our own</h2>
+<p><em>Ranadhir Ghosh — Principal Research Scientist, AI &amp; Innovation, FIS Global</em></p>
+<hr />
+<p>Ask a room of practitioners whether we can trust an AI model and the conversation collapses, almost immediately, into accuracy. Benchmarks. Error rates. Hallucination counts. These matter. But they answer a smaller question than the one we are actually facing.</p>
+<p>The deeper question is this. If an AI system has its own functional framework for understanding the world — a framework built from representations and operations that are fundamentally different from human understanding — then what exactly are we trusting when we say we trust it? Its representation of reality? Its reasoning over that representation? Its ability to achieve objectives? Or the entire mechanism that converts information into action?</p>
+<p>That is a more fundamental question than whether a model produces accurate answers. A model can be accurate and still be untrustworthy as part of an autonomous system. This article builds the argument from the ground up: what understanding is, why it need not be human-shaped, why representation alone is not understanding, and why — as a consequence — trust is a property of a complete system, never of a model alone.</p>
+<h2>1. What we are calling understanding</h2>
+<p>Let us set aside, deliberately, phenomenal consciousness, subjective experience and feelings. Nothing in what follows requires them. We define understanding functionally:</p>
+<blockquote>
+<p>A system functionally understands something when it can construct and use an internal model of relevant aspects of the world to interpret information, identify relationships, make predictions, reason about consequences and guide actions.</p>
+</blockquote>
+<p>The definition is broader than storage, and the distinctions inside it do real work:</p>
+<ul>
+<li><strong>Information</strong> is what the system receives or stores.</li>
+<li><strong>Representation</strong> is how it encodes and organises that information.</li>
+<li><strong>Understanding</strong> is the functional capability to <em>use</em> those representations to reason about the world.</li>
+</ul>
+<p>A system that stores thousands of financial statements has information. A system that identifies relationships between revenue, liabilities, cash flow and credit risk has developed useful representations. A system that can use those relationships to predict the consequences of a new financial decision demonstrates functional understanding. We should not assume that every representation constitutes understanding — that assumption, made silently, is where much of the confusion about AI trust begins.</p>
+<h2>2. Understanding need not be human-shaped</h2>
+<p>There is no fundamental requirement that functional understanding resemble human cognition. Consider three frameworks:</p>
+<ul>
+<li><strong>Framework A — the human cognitive framework:</strong> concepts, language, causal reasoning, memory, intuition, experience, social knowledge.</li>
+<li><strong>Framework B — the neural-network framework:</strong> distributed numerical representations, learned features, statistical relationships, transformations through network layers.</li>
+<li><strong>Framework C — the symbolic computational framework:</strong> explicit concepts, logical rules, relationships, formal constraints, inference mechanisms.</li>
+</ul>
+<p>All three can process information and solve problems. Their internal representations and reasoning mechanisms differ profoundly. A human analyst understands credit risk through economic concepts and lived experience. A neural network encodes the relevant patterns in a high-dimensional latent space. A symbolic system represents the same situation in explicit rules. These systems may arrive at compatible conclusions without sharing anything that could be called an identical internal understanding.</p>
+<p>This raises the question the rest of the argument turns on: <strong>is functional understanding independent of the architecture that implements it?</strong> If it is — if understanding is a capability that can emerge through different computational or biological structures — then human-likeness is the wrong test for machine understanding, and any theory of trust built on resemblance to human reasoning is built on sand.</p>
+<h2>3. Representation is not understanding</h2>
+<p>This is the most important conceptual distinction in the discussion, and the one most often skipped.</p>
+<p>Suppose a system receives four numbers: revenue of $1 million, expenses of $700,000, debt of $500,000, cash reserves of $100,000. Watch how many distinct levels of processing separate the raw figures from a decision:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What the system does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Information</td>
+<td>Stores the financial figures</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td>Organises them into financial variables and relationships</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>Recognises that expenses exceed a certain proportion of revenue</td>
+</tr>
+<tr>
+<td>Reasoning</td>
+<td>Examines whether the debt can be serviced</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>Estimates the likelihood of future repayment difficulties</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Recommends whether to approve the loan</td>
+</tr>
+</tbody>
+</table>
+<p>Representation is not the final capability. The system must <em>do something</em> with its representation. It must operate on it.</p>
+<p>This forces a distinction between a <strong>world model</strong> — which represents relevant aspects of the environment — and a <strong>reasoning mechanism</strong> — which uses that model to derive conclusions, evaluate possibilities and plan actions:</p>
+<p><strong>Representation → Inference → Prediction → Decision</strong></p>
+<p>Modern neural networks complicate the picture, because in them the representations and the operations are deeply intertwined. A transformer does not maintain a separate, explicitly readable world model next to a reasoning engine; its internal representations are transformed continuously by attention and the surrounding computation. The lesson is not that the distinction fails. The lesson is that we must distinguish <em>conceptual functions</em> from <em>physically separate components</em>. The functions are real even when no module boundary marks them.</p>
+<h2>4. The functional architecture of intelligence</h2>
+<p>Does understanding require something beyond representation — a layer that executes objectives? Yes at the conceptual level; not necessarily as a physically separate layer. A delivery system must represent its environment, locate itself, represent its destination, understand paths and obstacles, evaluate actions, select a route, execute, observe the consequences and correct itself. No representation, however rich, accomplishes that alone. The system needs inference, planning, decision and action. Generalising, an intelligent system performs six functional responsibilities:</p>
+<ol>
+<li><strong>Information acquisition</strong> — sensors, data, observations, external knowledge.</li>
+<li><strong>Representation</strong> — encoding, concepts, relationships, internal states.</li>
+<li><strong>Interpretation and inference</strong> — meaning, relationships, causal reasoning, predictions, implications.</li>
+<li><strong>Objective evaluation and planning</strong> — goals, priorities, constraints, alternatives, uncertainty.</li>
+<li><strong>Decision and execution</strong> — action selection, tools, APIs, physical or digital operations.</li>
+<li><strong>Feedback and adaptation</strong> — observe results, detect errors, update representations, revise decisions — in a continuous loop back to the first stage.</li>
+</ol>
+<p>Two qualifications matter. First, not every intelligent system needs every stage explicitly; a simple controller can pass directly from sensor input to action. Second, in a neural network these functions may be distributed throughout one architecture rather than implemented as modules. The architecture is a functional anatomy, not a wiring diagram.</p>
+<p>The implication that matters for trust is this: a system can hold an excellent representation of the world and still carry a defective objective. It might understand the financial consequences of a transaction perfectly and still choose an action that violates the bank's ethical or regulatory requirements. So four questions must never be collapsed into one word:</p>
+<ul>
+<li>What does the system <strong>believe</strong> about the world?</li>
+<li>What can it <strong>infer</strong> from those beliefs?</li>
+<li>What does it <strong>want</strong> to achieve?</li>
+<li>What actions is it <strong>permitted</strong> to take?</li>
+</ul>
+<p>Belief, inference, objective and permission are four different things. Any account of intelligence — or of trust — that merges them is hiding the places where systems fail.</p>
+<h2>5. Human understanding: one solution among many</h2>
+<p>Is human understanding the most complex form of understanding in nature? Human cognition combines an extraordinary breadth: abstract reasoning, language, mathematics, long-term planning, self-reflection, social understanding, cultural accumulation, scientific model-building. But "most complex" cannot currently be established objectively, because complexity itself has several independent meanings — neural complexity, representational complexity, reasoning complexity, adaptive complexity, social complexity, metacognitive complexity. Humans lead on some dimensions; other organisms hold specialised capabilities we do not possess; and no universally accepted measure exists on which human brains and artificial systems can be compared. A future artificial system could exceed us at mathematical discovery or large-scale planning while being architecturally simpler in other respects. Complexity of architecture, breadth of intelligence and quality of understanding are not the same thing — and the most complex intelligence is not automatically the most capable, or the most trustworthy.</p>
+<p>Human understanding is also, substantially, a product of evolution — but of three intertwined processes, not one. <strong>Biological evolution</strong> shaped the cognitive hardware: perception, memory, pattern recognition, social cognition, language. <strong>Individual development</strong> shapes the understanding itself, through sensory experience, learning, interaction, education and experiment; the architecture provides capabilities, but experience builds the understanding. And <strong>cultural and technological evolution</strong> extends understanding beyond any individual brain: mathematics, scientific method, books, computers and institutions hold knowledge no single mind could contain. Our intuitive brains did not evolve to understand quantum mechanics; we built mathematical frameworks that reach past intuition.</p>
+<p>The implication for AI is direct. An artificial system likewise develops its capabilities through the interaction of architecture, training, external tools, data and environment. The honest comparison is therefore between <em>entire cognitive systems</em> — not between a neural network and an individual human brain. And human understanding, being one evolved solution among possible solutions, should not automatically be treated as the universal benchmark for intelligence.</p>
+<h2>6. Why trust must be built around the system</h2>
+<p>Now return to trust, with the machinery in place. Suppose an AI system has its own functional framework of understanding: it acquires information, constructs representations, draws inferences, evaluates objectives and executes actions. There are at least six distinct reasons we cannot automatically trust it — and they are <em>distinct</em>, which is the point:</p>
+<ol>
+<li><strong>Its representation may be incomplete</strong> — it may lack information needed to understand the situation.</li>
+<li><strong>Its interpretation may be incorrect</strong> — it may construct misleading relationships or misread the significance of information.</li>
+<li><strong>Its reasoning may be defective</strong> — it may draw an incorrect inference from an accurate representation.</li>
+<li><strong>Its objective may be misaligned</strong> — it may understand the situation correctly and optimise for the wrong outcome.</li>
+<li><strong>Its execution may be unsafe</strong> — it may select a reasonable action and execute it with excessive permissions or without safeguards.</li>
+<li><strong>Its environment may change</strong> — an understanding that was adequate may silently cease to be.</li>
+</ol>
+<p>Mapped onto the loan decision, these are six different failure points, each demanding a different control:</p>
+<ul>
+<li><strong>Information failure</strong> — incorrect or missing customer data.</li>
+<li><strong>Representation failure</strong> — a misread of the customer's financial situation.</li>
+<li><strong>Inference failure</strong> — a wrong conclusion about repayment capacity.</li>
+<li><strong>Objective failure</strong> — profitability prioritised over mandatory fairness or policy constraints.</li>
+<li><strong>Execution failure</strong> — funds approved or transferred without required authorisation.</li>
+<li><strong>Feedback failure</strong> — the system never recognises that its decisions are producing harmful outcomes.</li>
+</ul>
+<p>Hence the central engineering principle of this article:</p>
+<blockquote>
+<p><strong>Trust must be established across the entire information-to-action lifecycle, not merely at the model-output stage.</strong></p>
+</blockquote>
+<p>A model can be highly accurate and still be unsafe as part of an autonomous system. Accuracy is a property of one stage. Trust is a property of the chain.</p>
+<h2>7. A framework for trust in heterogeneous intelligent systems</h2>
+<p>The Trust pillar can now be stated as four research dimensions. Together they define what "trusting an AI system" should mean when the system's understanding may not resemble ours.</p>
+<p><strong>Dimension 1 — Epistemic trust: can the system understand sufficiently?</strong>
+What does it know? How does it represent reality? What assumptions does it make? Can its claims be independently verified? Where are its knowledge boundaries?</p>
+<p><strong>Dimension 2 — Reasoning trust: can it reason reliably?</strong>
+Are its inferences valid? Can it identify uncertainty? Can it detect contradictions? Can it revise incorrect beliefs? Can it reason about unfamiliar situations?</p>
+<p><strong>Dimension 3 — Objective and behavioural trust: can it act appropriately?</strong>
+Are its objectives aligned? Does it respect constraints? Does it behave predictably? Are its actions proportionate to their consequences? Can its actions be stopped or reversed?</p>
+<p><strong>Dimension 4 — Institutional trust: can the system be governed?</strong>
+Is there an accountable owner? Can decisions be audited? Can failures be detected? Can the system be corrected? Can its deployment be suspended?</p>
+<p>Notice what the framework does not require: consciousness. We are evaluating functional capabilities, observable behaviour and the reliability of the complete system. And notice what it covers: not neural networks alone, but any system combining human intelligence, neural networks, symbolic engines and autonomous agents — heterogeneous systems, judged by one standard.</p>
+<h2>8. Three objects of trust that must never be confused</h2>
+<p>Everything above condenses into one distinction that practice ignores at its peril. There are three different things:</p>
+<ol>
+<li><strong>Understanding the world</strong> — does the system have a sufficiently accurate functional model of the relevant reality?</li>
+<li><strong>Understanding the objective</strong> — does it correctly interpret what it is supposed to achieve, and the constraints governing that objective?</li>
+<li><strong>Executing the objective</strong> — can it take appropriate, controlled and verifiable actions?</li>
+</ol>
+<p>A system can succeed at the first and fail at the second. It can succeed at the first two and fail at the third. That is precisely why trusting the model is insufficient. The real object of trust is the complete intelligent system: its understanding, its reasoning, its objectives, its actions, and its mechanisms of control.</p>
+<h2>9. The research programme</h2>
+<p>These are the questions worth pursuing if the Trust pillar is to rest on a theoretical foundation rather than on convention:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Research question</th>
+<th>Underlying problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ1</td>
+<td>Is functional understanding independent of cognitive architecture?</td>
+<td>Can different architectures develop understanding without imitating human cognition?</td>
+</tr>
+<tr>
+<td>RQ2</td>
+<td>Is representation sufficient for understanding?</td>
+<td>What additional computational capabilities distinguish representation from functional understanding?</td>
+</tr>
+<tr>
+<td>RQ3</td>
+<td>Must understanding, reasoning and execution be separate?</td>
+<td>Are these distinct functional processes, even when implemented in an integrated architecture?</td>
+</tr>
+<tr>
+<td>RQ4</td>
+<td>How does human understanding compare with non-human intelligence?</td>
+<td>Is human cognition uniquely complex, or one solution among many?</td>
+</tr>
+<tr>
+<td>RQ5</td>
+<td>How does evolution shape understanding?</td>
+<td>Which aspects of human cognition are biological adaptations, and which are products of learning and culture?</td>
+</tr>
+<tr>
+<td>RQ6</td>
+<td>How can heterogeneous intelligence frameworks be aligned?</td>
+<td>How can systems with different representations and objectives cooperate reliably?</td>
+</tr>
+<tr>
+<td>RQ7</td>
+<td>How can trust be established without complete mechanistic understanding?</td>
+<td>What independent evidence and safeguards are sufficient for responsible deployment?</td>
+</tr>
+</tbody>
+</table>
+<p>RQ7 is the practical crux. We will not fully understand these systems mechanistically on any useful timescale — their representations are not written in our concepts. If justified trust required complete mechanistic understanding, justified trust would be impossible. The framework above is the alternative: trust assembled from independent evidence at every stage of the lifecycle, and from institutional controls that do not depend on the system's inner life resembling ours.</p>
+<h2>10. Thesis</h2>
+<p>The argument of this article, stated once, in full:</p>
+<p>Intelligence need not be constrained to human cognitive architecture. Different intelligent systems may develop distinct functional frameworks for representing, interpreting and reasoning about the world. Representation alone, however, does not constitute understanding; functional understanding is the ability to use representations to derive relationships, make predictions and guide decisions. Understanding, objective evaluation and execution are conceptually distinguishable even when computationally integrated. Human understanding is an evolutionary development shaped by biological constraints, individual learning and cumulative cultural knowledge, and should not automatically be treated as the universal benchmark for intelligence. Consequently, trust in artificial intelligence cannot depend solely on model capability, human-like explanations or assumed similarity to human reasoning. It must be engineered across the entire system — encompassing information integrity, representational adequacy, reasoning reliability, objective alignment, controlled execution, continuous feedback and institutional accountability.</p>
+<h2>Coda: the question that replaces the old one</h2>
+<p>The conventional debate asks: <em>can we trust an AI model?</em> It is the wrong question, and its wrongness is not a matter of emphasis. A model is one component in a chain that runs from information to action, and every link in that chain can fail in its own way, for its own reasons, requiring its own evidence and its own controls.</p>
+<p>The question that replaces it is harder and more honest:</p>
+<p><strong>How do we establish justified trust in an intelligent system whose way of understanding the world may be fundamentally different from our own?</strong></p>
+<p>That question does not get answered by a benchmark. It gets answered by a discipline — one that tests what a system knows, how it reasons, what it wants, what it is permitted to do, and who can stop it. Building that discipline is the real work of the Trust pillar.</p>
+</body></html>
